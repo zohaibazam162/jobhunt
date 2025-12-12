@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block fullwidth %}
+<div class="hero">
+  <h1>Find Your Dream Job</h1>
+  <p>Search thousands of opportunities from top employers</p>
+
+  <form method="GET" action="{{ url_for('jobs') }}" class="search-box">
+    <input type="text" name="q" placeholder="Search by title or keyword">
+    <button type="submit">Search</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block content %}
+<h3 class="text-center mb-4">Featured Jobs</h3>
+
+<div class="row">
+  {% for job in featured_jobs %}
+    <div class="col-md-4 mb-4">
+      <div class="card p-3">
+
+        {% if job.image %}
+          <img src="{{ url_for('static', filename='uploads/' ~ job.image) }}"
+               class="img-fluid rounded mb-2">
+        {% else %}
+          <img src="{{ url_for('static', filename='img/job-placeholder.png') }}"
+               class="img-fluid rounded mb-2">
+        {% endif %}
+
+        <h5>{{ job.title }}</h5>
+        <p>{{ job.company_name }}</p>
+        <p class="text-muted">{{ job.location }}</p>
+        <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-custom mt-2">View Job</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

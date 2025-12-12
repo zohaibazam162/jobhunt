@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-1">Account</h2>
+    <p class="text-muted mb-0">Update your basic profile details below.</p>
+  </div>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="form-card">
+      <form method="POST" id="accountForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="name" class="form-control"
+                 value="{{ user.name }}" required minlength="3">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control"
+                 value="{{ user.email }}" disabled>
+          <small class="text-muted">Email cannot be changed.</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="text" name="phone" class="form-control"
+                 value="{{ user.phone }}" required>
+        </div>
+
+        {% if user.role == "employer" and user.company %}
+        <hr class="my-4">
+
+        <h5 class="mb-3">Company Profile</h5>
+
+        <div class="mb-3">
+          <label class="form-label">Company Name</label>
+          <input type="text" class="form-control"
+                 value="{{ user.company.name }}" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Company Description</label>
+          <textarea class="form-control" rows="4" disabled>{{ user.company.description }}</textarea>
+        </div>
+        {% endif %}
+
+        <div class="text-end mt-4">
+          <button class="btn btn-custom px-4">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

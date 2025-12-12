@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Welcome Header -->
+<div class="dashboard-header text-center mb-4">
+  <h2 class="mb-1">Welcome, {{ session.get('name') }} 👋</h2>
+  <p class="text-muted mb-0">
+    Role:
+    {% if session.get('role') == 'employer' %}
+      <span class="badge bg-primary">Employer</span>
+    {% else %}
+      <span class="badge bg-success">Job Seeker</span>
+    {% endif %}
+  </p>
+</div>
+
+<h2 class="text-center mb-4">Dashboard</h2>
+
+{% if session.get('role') == 'employer' %}
+
+<!-- Employer Statistics -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Total Jobs</h6>
+      <p>{{ total_jobs }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Open Jobs</h6>
+      <p>{{ open_jobs }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Closed Jobs</h6>
+      <p>{{ closed_jobs }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Applications Received</h6>
+      <p>{{ total_applications }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Pending Applications</h6>
+      <p>{{ pending_apps }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Accepted Applications</h6>
+      <p>{{ accepted_apps }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Rejected Applications</h6>
+      <p>{{ rejected_apps }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Recent Jobs (7 days)</h6>
+      <p>{{ recent_jobs }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Employer Jobs Table -->
+<div class="d-flex justify-content-between align-items-center mt-4">
+  <h4>Your Jobs</h4>
+  <a href="{{ url_for('add_job') }}" class="btn btn-sm btn-primary">Post New Job</a>
+</div>
+
+<table class="table table-custom mt-3">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Location</th>
+      <th>Status</th>
+      <th>Applications</th>
+      <th>Deadline</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for job in jobs %}
+    <tr>
+      <td>
+        <a href="{{ url_for('job_detail', job_id=job.id) }}" class="table-link">
+          {{ job.title }}
+        </a>
+      </td>
+      <td>{{ job.location }}</td>
+      <td>
+        {% if job.status == 'Open' %}
+          <span class="badge bg-success">Open</span>
+        {% else %}
+          <span class="badge bg-secondary">Closed</span>
+        {% endif %}
+      </td>
+      <td>{{ job.app_count }}</td>
+      <td>{{ job.deadline }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% else %}
+
+<!-- Job Seeker Statistics -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Total Applications</h6>
+      <p>{{ total_apps }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Pending</h6>
+      <p>{{ pending_apps }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Accepted</h6>
+      <p>{{ accepted_apps }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Rejected</h6>
+      <p>{{ rejected_apps }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Applications This Week</h6>
+      <p>{{ weekly_apps }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Recent Jobs Viewed</h6>
+      <p>{{ viewed_jobs }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Job Seeker Applied Jobs Table -->
+<h4 class="mt-4">Applied Jobs</h4>
+
+<table class="table table-custom mt-3">
+  <thead>
+    <tr>
+      <th>Job Title</th>
+      <th>Company</th>
+      <th>Status</th>
+      <th>Applied Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for app in applications %}
+    <tr>
+      <td>
+        <a href="{{ url_for('job_detail', job_id=app.job.id) }}" class="table-link">
+          {{ app.job.title }}
+        </a>
+      </td>
+      <td>{{ app.job.company_name }}</td>
+      <td>
+        {% if app.status == 'Pending' %}
+          <span class="badge bg-warning text-dark">Pending</span>
+        {% elif app.status == 'Accepted' %}
+          <span class="badge bg-success">Accepted</span>
+        {% else %}
+          <span class="badge bg-danger">Rejected</span>
+        {% endif %}
+      </td>
+      <td>{{ app.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endif %}
+
+{% endblock %}
